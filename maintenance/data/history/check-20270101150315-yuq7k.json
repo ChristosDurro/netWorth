@@ -1,0 +1,3383 @@
+{
+  "id": "check-20270101150315-yuq7k",
+  "type": "check",
+  "startedAt": "2027-01-01T15:03:15.627Z",
+  "finishedAt": "2027-01-01T15:07:49.411Z",
+  "status": "partial",
+  "countriesChecked": [
+    "DK",
+    "DE",
+    "GR",
+    "NL",
+    "NO",
+    "SE"
+  ],
+  "sourcesChecked": 14,
+  "sourcesSucceeded": [
+    "dk-skat-state-tax",
+    "de-bmf-lohnsteuer",
+    "nl-belastingdienst-tarieven",
+    "se-skv-rowstore",
+    "se-skv-belopp",
+    "no-skatteetaten-trinnskatt",
+    "no-skatteetaten-personfradrag",
+    "no-skatteetaten-minstefradrag",
+    "no-skatteetaten-trygdeavgift",
+    "gr-efka-announcements"
+  ],
+  "sourcesFailed": [
+    {
+      "id": "dk-statbank-pskat",
+      "error": "fetch failed"
+    },
+    {
+      "id": "de-estg-32a",
+      "error": "fetch failed"
+    },
+    {
+      "id": "gr-aade-circulars",
+      "error": "HTTP 403"
+    },
+    {
+      "id": "gr-aade-press",
+      "error": "HTTP 403"
+    }
+  ],
+  "changesDetected": 33,
+  "proposalsCreated": [
+    "4d05e54ee75603a7",
+    "8eb673e49949a438",
+    "4e00f4ea5258491e",
+    "9e50b778dbdd1cd7",
+    "92893d0dfc51097b",
+    "c2f2de5160e42aa1",
+    "4dfe788ba22bd6d8",
+    "dd45eb21a792554f",
+    "28ecdf5c4d0ab6d1",
+    "ed74cb709e5ff37d",
+    "e4604543e4f9e29b",
+    "37b95271e0cad14e",
+    "cb06dcb1a0eaebe5",
+    "d6fe5be7d158a38d",
+    "8c16191c57f66c99",
+    "81bb8295b31947c5",
+    "efeacfa74f535bf8",
+    "a49baa51456df0a8",
+    "68ef168c98839062",
+    "31d147eb62d79616",
+    "0cbfb44e0ef00395",
+    "87bfab54b355d934",
+    "f51c3814a150909b",
+    "beb4f7c7e91c0fbb",
+    "0f84e25c38e2463c",
+    "22238b0691609f33",
+    "cce09a39ecd85c12",
+    "84eb00909438c048",
+    "4aaa8a6beda0e709",
+    "fd0a1d0f90dc1f5e",
+    "ac5b14183fa3a85a",
+    "43d3db5b5ad2b434",
+    "838da29581442919"
+  ],
+  "duplicatesSuppressed": 0,
+  "approved": [],
+  "rejected": [],
+  "tests": null,
+  "summary": "10/14 sources checked, 33 change(s) detected, 33 new for review, 4 source(s) failed — those countries are NOT confirmed unchanged.",
+  "results": [
+    {
+      "sourceId": "dk-statbank-pskat",
+      "country": "DK",
+      "url": "https://api.statbank.dk/v1/data/PSKAT/CSV?lang=en&OMR%C3%85DE=*&SKATPCT=*&Tid=2026",
+      "ok": false,
+      "httpStatus": null,
+      "error": "fetch failed",
+      "classification": "unavailable",
+      "contentHash": null,
+      "relevantHash": null,
+      "lastModified": null,
+      "probes": [],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    },
+    {
+      "sourceId": "dk-skat-state-tax",
+      "country": "DK",
+      "url": "https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "55095a0348beafb94ce4705c9b5c734bd8269182a1d354ca75221209f0e02e4c",
+      "relevantHash": "d2e3e6b34586dd193f467d68775c917780f3268624b2d2dde2d7d557a4084851",
+      "lastModified": null,
+      "probes": [
+        {
+          "probeId": "bottom-rate",
+          "label": "Bottom tax rate",
+          "rulePath": "bottomTaxRate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 0.1201,
+          "expected": 0.1201,
+          "match": true
+        },
+        {
+          "probeId": "middle-rate",
+          "label": "Middle tax rate",
+          "rulePath": "middleTax.rate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 0.075,
+          "expected": 0.075,
+          "match": true
+        },
+        {
+          "probeId": "middle-threshold",
+          "label": "Middle tax threshold",
+          "rulePath": "middleTax.threshold",
+          "taxYear": 2026,
+          "found": false,
+          "observed": null,
+          "expected": 641200,
+          "match": false
+        },
+        {
+          "probeId": "top-rate",
+          "label": "Top tax rate",
+          "rulePath": "topTax.rate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 0.075,
+          "expected": 0.075,
+          "match": true
+        },
+        {
+          "probeId": "top-threshold",
+          "label": "Top tax threshold",
+          "rulePath": "topTax.threshold",
+          "taxYear": 2026,
+          "found": false,
+          "observed": null,
+          "expected": 777900,
+          "match": false
+        },
+        {
+          "probeId": "toptop-rate",
+          "label": "Top-top tax rate",
+          "rulePath": "topTopTax.rate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 0.05,
+          "expected": 0.05,
+          "match": true
+        },
+        {
+          "probeId": "toptop-threshold",
+          "label": "Top-top tax threshold",
+          "rulePath": "topTopTax.threshold",
+          "taxYear": 2026,
+          "found": false,
+          "observed": null,
+          "expected": 2592700,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [],
+      "notes": [
+        "Value \"Middle tax threshold\" was not found on the page — the layout may have changed. Check the source manually.",
+        "Value \"Top tax threshold\" was not found on the page — the layout may have changed. Check the source manually.",
+        "Value \"Top-top tax threshold\" was not found on the page — the layout may have changed. Check the source manually."
+      ]
+    },
+    {
+      "sourceId": "de-bmf-lohnsteuer",
+      "country": "DE",
+      "url": "https://www.bmf-steuerrechner.de/interface/2026Version1.xhtml",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "unchanged",
+      "contentHash": "47180a7dfd4b9e21757dc445ffd3f48a1b00dbac07b3dbe3333447fb285c53ed",
+      "relevantHash": "47180a7dfd4b9e21757dc445ffd3f48a1b00dbac07b3dbe3333447fb285c53ed",
+      "lastModified": null,
+      "probes": [
+        {
+          "probeId": "bmf-60000",
+          "label": "Wage tax, class 1, €60000",
+          "rulePath": "(calculation)",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 9389,
+          "expected": 9389,
+          "match": true
+        },
+        {
+          "probeId": "bmf-120000",
+          "label": "Wage tax, class 1, €120000",
+          "rulePath": "(calculation)",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 32930.91,
+          "expected": 32930.91,
+          "match": true
+        }
+      ],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    },
+    {
+      "sourceId": "de-estg-32a",
+      "country": "DE",
+      "url": "https://www.gesetze-im-internet.de/estg/__32a.html",
+      "ok": false,
+      "httpStatus": null,
+      "error": "fetch failed",
+      "classification": "unavailable",
+      "contentHash": null,
+      "relevantHash": null,
+      "lastModified": null,
+      "probes": [],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    },
+    {
+      "sourceId": "nl-belastingdienst-tarieven",
+      "country": "NL",
+      "url": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "4e98221651193c214323dac7b95ce4c2116b75da16b0fc4f89c452856384269f",
+      "relevantHash": "32caeb4828cc609ce6d0532a7b2f2b14c41b8bf5ca81434988f2129738cf4db3",
+      "lastModified": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "probes": [
+        {
+          "probeId": "b1-limit",
+          "label": "Bracket 1 upper limit",
+          "rulePath": "brackets.0.upTo",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 39337,
+          "expected": 38883,
+          "match": false
+        },
+        {
+          "probeId": "b1-rate",
+          "label": "Bracket 1 rate",
+          "rulePath": "brackets.0.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.3584,
+          "expected": 0.3575,
+          "match": false
+        },
+        {
+          "probeId": "b2-limit",
+          "label": "Bracket 2 upper limit",
+          "rulePath": "brackets.1.upTo",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 80819,
+          "expected": 78426,
+          "match": false
+        },
+        {
+          "probeId": "b2-rate",
+          "label": "Bracket 2 rate",
+          "rulePath": "brackets.1.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.3802,
+          "expected": 0.3756,
+          "match": false
+        },
+        {
+          "probeId": "b3-rate",
+          "label": "Bracket 3 rate",
+          "rulePath": "brackets.2.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.495,
+          "expected": 0.495,
+          "match": false
+        },
+        {
+          "probeId": "ahk-max",
+          "label": "General tax credit (max)",
+          "rulePath": "generalCredit.max",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 3164,
+          "expected": 3115,
+          "match": false
+        },
+        {
+          "probeId": "ahk-start",
+          "label": "General credit phase-out start",
+          "rulePath": "generalCredit.phaseOutStart",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 30910,
+          "expected": 29736,
+          "match": false
+        },
+        {
+          "probeId": "ahk-rate",
+          "label": "General credit phase-out rate",
+          "rulePath": "generalCredit.phaseOutRate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.0634,
+          "expected": 0.06398,
+          "match": false
+        },
+        {
+          "probeId": "ak-max",
+          "label": "Labour credit (max)",
+          "rulePath": "labourCredit.3.base",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 5791,
+          "expected": 5685,
+          "match": false
+        },
+        {
+          "probeId": "ak-end",
+          "label": "Labour credit end of phase-out",
+          "rulePath": "labourCredit.3.upTo",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 136740,
+          "expected": 132920,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "se-skv-rowstore",
+      "country": "SE",
+      "url": "https://skatteverket.entryscape.net/rowstore/dataset/c67b320b-ffee-4876-b073-dd9236cd2a99?%C3%A5r=2026",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "unchanged",
+      "contentHash": "36c52db1922a72560816a516ebdcb15c616672a69b7d5d0b6d20fd6e88992ac2",
+      "relevantHash": "6261c8f055f00fec47c14f78e76d3ed2ea85b2d3e29e773824998a4c6039f391",
+      "lastModified": null,
+      "probes": [],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "se-skv-belopp",
+      "country": "SE",
+      "url": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2026",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "unrelated-change",
+      "contentHash": "498c841fcdfd7436235a7112030f5afb41e04b3e077acbc5be5d9fed410dc4e6",
+      "relevantHash": "1aa1f21506f949bee3ced2ac55ef4c1452dfb73ab183d9d30150797a6e63053b",
+      "lastModified": null,
+      "probes": [
+        {
+          "probeId": "pbb",
+          "label": "Price base amount",
+          "rulePath": "priceBaseAmount",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 59200,
+          "expected": 59200,
+          "match": true
+        },
+        {
+          "probeId": "ibb",
+          "label": "Income base amount",
+          "rulePath": "incomeBaseAmount",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 83400,
+          "expected": 83400,
+          "match": true
+        },
+        {
+          "probeId": "skiktgrans",
+          "label": "State-tax threshold",
+          "rulePath": "stateTax.threshold",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 643000,
+          "expected": 643000,
+          "match": true
+        },
+        {
+          "probeId": "avg-municipal",
+          "label": "Average municipal tax rate",
+          "rulePath": "average.municipalRate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 32.38,
+          "expected": 32.38,
+          "match": true
+        },
+        {
+          "probeId": "pension-fee",
+          "label": "General pension fee rate",
+          "rulePath": "pensionFee.rate",
+          "taxYear": 2026,
+          "found": true,
+          "observed": 0.07,
+          "expected": 0.07,
+          "match": true
+        },
+        {
+          "probeId": "pbb",
+          "label": "Price base amount",
+          "rulePath": "priceBaseAmount",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 59600,
+          "expected": 59200,
+          "match": false
+        },
+        {
+          "probeId": "ibb",
+          "label": "Income base amount",
+          "rulePath": "incomeBaseAmount",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 86600,
+          "expected": 83400,
+          "match": false
+        },
+        {
+          "probeId": "skiktgrans",
+          "label": "State-tax threshold",
+          "rulePath": "stateTax.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 660300,
+          "expected": 643000,
+          "match": false
+        },
+        {
+          "probeId": "avg-municipal",
+          "label": "Average municipal tax rate",
+          "rulePath": "average.municipalRate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 32.4,
+          "expected": 32.38,
+          "match": false
+        },
+        {
+          "probeId": "pension-fee",
+          "label": "General pension fee rate",
+          "rulePath": "pensionFee.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.07,
+          "expected": 0.07,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "country": "NO",
+      "url": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "f72113293843e3dd30f56ee1cb719081fb600e0c4ba118b974e765931eeece69",
+      "relevantHash": "9111639eb121a36e4a27aa8ca68f9205e589e44e65047cb4f69ff5a774739ac2",
+      "lastModified": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "probes": [
+        {
+          "probeId": "t1-threshold",
+          "label": "Step 1 threshold",
+          "rulePath": "bracketTax.0.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 235150,
+          "expected": 226100,
+          "match": false
+        },
+        {
+          "probeId": "t2-threshold",
+          "label": "Step 2 threshold",
+          "rulePath": "bracketTax.1.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 331050,
+          "expected": 318300,
+          "match": false
+        },
+        {
+          "probeId": "t3-threshold",
+          "label": "Step 3 threshold",
+          "rulePath": "bracketTax.2.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 754050,
+          "expected": 725050,
+          "match": false
+        },
+        {
+          "probeId": "t4-threshold",
+          "label": "Step 4 threshold",
+          "rulePath": "bracketTax.3.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 1019300,
+          "expected": 980100,
+          "match": false
+        },
+        {
+          "probeId": "t5-threshold",
+          "label": "Step 5 threshold",
+          "rulePath": "bracketTax.4.threshold",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 1525900,
+          "expected": 1467200,
+          "match": false
+        },
+        {
+          "probeId": "t1-rate",
+          "label": "Step 1 rate",
+          "rulePath": "bracketTax.0.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.017,
+          "expected": 0.017,
+          "match": false
+        },
+        {
+          "probeId": "t2-rate",
+          "label": "Step 2 rate",
+          "rulePath": "bracketTax.1.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.04,
+          "expected": 0.04,
+          "match": false
+        },
+        {
+          "probeId": "t3-rate",
+          "label": "Step 3 rate",
+          "rulePath": "bracketTax.2.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.137,
+          "expected": 0.137,
+          "match": false
+        },
+        {
+          "probeId": "t4-rate",
+          "label": "Step 4 rate",
+          "rulePath": "bracketTax.3.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.169,
+          "expected": 0.168,
+          "match": false
+        },
+        {
+          "probeId": "t5-rate",
+          "label": "Step 5 rate",
+          "rulePath": "bracketTax.4.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.179,
+          "expected": 0.178,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "no-skatteetaten-personfradrag",
+      "country": "NO",
+      "url": "https://www.skatteetaten.no/satser/personfradrag/",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "34013b195fb99e356b7328a5014cd845a8fa615262a966f4cce8ffc02c48d075",
+      "relevantHash": "785f41c8a16de822bb51cbc349466d1d6d9db1c6b5b15c26ad8d2016bb064e6d",
+      "lastModified": "Fri, 01 Jan 2027 15:07:39 GMT",
+      "probes": [
+        {
+          "probeId": "personfradrag",
+          "label": "Personal allowance",
+          "rulePath": "personalAllowance",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 121155,
+          "expected": 114540,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "no-skatteetaten-minstefradrag",
+      "country": "NO",
+      "url": "https://www.skatteetaten.no/satser/minstefradrag/",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "b095b248c919eb22086a42c92a6b176d16abe7954b12a4301e366469695555a1",
+      "relevantHash": "c5ffdefb8646fc4c9eba925c107b2f80364ef57164ac3a1fc6917eb6db94db46",
+      "lastModified": "Fri, 01 Jan 2027 14:32:15 GMT",
+      "probes": [
+        {
+          "probeId": "min-rate",
+          "label": "Minimum deduction rate",
+          "rulePath": "minimumDeduction.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.46,
+          "expected": 0.46,
+          "match": false
+        },
+        {
+          "probeId": "min-max",
+          "label": "Minimum deduction cap",
+          "rulePath": "minimumDeduction.max",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 99550,
+          "expected": 95700,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "no-skatteetaten-trygdeavgift",
+      "country": "NO",
+      "url": "https://www.skatteetaten.no/satser/trygdeavgift/",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "relevant-change",
+      "contentHash": "7b7039b4fcacae20216000a3b1a5c7a0feb4023a4320629459125370b76d14ec",
+      "relevantHash": "b1c3325b64ff3ca001a76d9a2457f3342df7ddab454ccc313c11d1633fb88681",
+      "lastModified": "Fri, 01 Jan 2027 14:36:53 GMT",
+      "probes": [
+        {
+          "probeId": "ni-rate",
+          "label": "National insurance rate (wages)",
+          "rulePath": "nationalInsurance.rate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.075,
+          "expected": 0.076,
+          "match": false
+        },
+        {
+          "probeId": "ni-limit",
+          "label": "Lower income limit",
+          "rulePath": "nationalInsurance.lowerLimit",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 99650,
+          "expected": 99650,
+          "match": false
+        },
+        {
+          "probeId": "ni-cap",
+          "label": "Phase-in cap",
+          "rulePath": "nationalInsurance.phaseInRate",
+          "taxYear": 2027,
+          "found": true,
+          "observed": 0.25,
+          "expected": 0.25,
+          "match": false
+        }
+      ],
+      "newItems": [],
+      "futureYears": [
+        2027
+      ],
+      "notes": []
+    },
+    {
+      "sourceId": "gr-aade-circulars",
+      "country": "GR",
+      "url": "https://www.aade.gr/egkyklioi-kai-apofaseis",
+      "ok": false,
+      "httpStatus": 403,
+      "error": "HTTP 403",
+      "classification": "unavailable",
+      "contentHash": null,
+      "relevantHash": null,
+      "lastModified": null,
+      "probes": [],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    },
+    {
+      "sourceId": "gr-aade-press",
+      "country": "GR",
+      "url": "https://www.aade.gr/deltia-typoy-anakoinoseis",
+      "ok": false,
+      "httpStatus": 403,
+      "error": "HTTP 403",
+      "classification": "unavailable",
+      "contentHash": null,
+      "relevantHash": null,
+      "lastModified": null,
+      "probes": [],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    },
+    {
+      "sourceId": "gr-efka-announcements",
+      "country": "GR",
+      "url": "https://www.e-efka.gov.gr/el/anakoinoseis",
+      "ok": true,
+      "httpStatus": 200,
+      "error": null,
+      "classification": "unrelated-change",
+      "contentHash": "2339b34601adf75629530f15075cd3a64fb94a6270eb6792f27ca254fd9bc912",
+      "relevantHash": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "lastModified": "Fri, 01 Jan 2027 13:28:45 GMT",
+      "probes": [],
+      "newItems": [],
+      "futureYears": [],
+      "notes": []
+    }
+  ],
+  "changes": [
+    {
+      "category": "income-tax",
+      "kind": "informational",
+      "rulePath": null,
+      "existingValue": "En skattereform betyder, at der fra 2026 bliver indført 2 nye typer skat – topskat og toptopskat – og den tidligere topskat kommer til at hedde mellemskat.\nMellemskat er det, der til og med 2025 hed topskat. For 2026 gælder det,\nhvis du har en personlig indkomst over 641.200 kr. efter am-bidrag, skal du betale 7,5 % i mellemskat af indkomsten, der overstiger dette beløb\nhvis du har kapitalindkomst over grundbeløbet på 55.000 kr., skal du betale 7,5 % i mellemskat af indkomsten\nHvis du har en personlig indkomst over 777.900 kr. (2026) efter am-bidrag, skal du betale 7,5 % i topskat af indkomsten, der overstiger dette beløb.\nHvis du har en personlig indkomst over 2.592.700 kr. (2026) efter am-bidrag, skal du betale 5 % i toptopskat af indkomsten, der overstiger dette beløb.",
+      "proposedValue": null,
+      "taxYear": null,
+      "publicationDate": null,
+      "explanation": "Tax-relevant text on this page changed, but none of the monitored values did. This may be an announcement or an editorial change — it is not treated as a rule change. New lines: \"I 2026 blev der indført 2 nye typer skat – topskat og toptopskat – og den tidligere topskat hedder nu mellemskat.\"; \"Mellemskat er det, der til og med 2025 hed topskat. For 2027 gælder det,\"; \"hvis du har en personlig indkomst over 659.900 kr. i 2027 efter am-bidrag, skal du betale 7,5 % i mellemskat af indkomsten, der overstiger d\"; \"hvis du har kapitalindkomst over grundbeløbet på 56.600 kr. i 2027, skal du betale 7,5 % i mellemskat af indkomsten\"; \"Hvis du har en personlig indkomst over 800.500 kr. i 2027 efter am-bidrag, skal du betale 7,5 % i topskat af indkomsten, der overstiger dett\"; \"Hvis du har en personlig indkomst over 2.668.200 kr. i 2027 efter am-bidrag, skal du betale 5 % i toptopskat af indkomsten, der overstiger d\"",
+      "confidence": "needs-research",
+      "id": "4d05e54ee75603a7",
+      "country": "DK",
+      "sourceId": "dk-skat-state-tax",
+      "sourceUrl": "https://skat.dk/hjaelp/bundskat-mellemskat-topskat-og-toptopskat",
+      "effectiveDate": null,
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "brackets.0.upTo",
+      "existingValue": null,
+      "proposedValue": 39337,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes bracket 1 upper limit = 39337 for 2027, a tax year without NetWorth data yet (2026: 38883).",
+      "confidence": "extracted-value",
+      "id": "8eb673e49949a438",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "brackets.0.rate",
+      "existingValue": null,
+      "proposedValue": 0.3584,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes bracket 1 rate = 0.3584 for 2027, a tax year without NetWorth data yet (2026: 0.3575).",
+      "confidence": "extracted-value",
+      "id": "4e00f4ea5258491e",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "brackets.1.upTo",
+      "existingValue": null,
+      "proposedValue": 80819,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes bracket 2 upper limit = 80819 for 2027, a tax year without NetWorth data yet (2026: 78426).",
+      "confidence": "extracted-value",
+      "id": "9e50b778dbdd1cd7",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "brackets.1.rate",
+      "existingValue": null,
+      "proposedValue": 0.3802,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes bracket 2 rate = 0.3802 for 2027, a tax year without NetWorth data yet (2026: 0.3756).",
+      "confidence": "extracted-value",
+      "id": "92893d0dfc51097b",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "brackets.2.rate",
+      "existingValue": null,
+      "proposedValue": 0.495,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes bracket 3 rate = 0.495 for 2027, a tax year without NetWorth data yet (2026: 0.495).",
+      "confidence": "extracted-value",
+      "id": "c2f2de5160e42aa1",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "generalCredit.max",
+      "existingValue": null,
+      "proposedValue": 3164,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes general tax credit (max) = 3164 for 2027, a tax year without NetWorth data yet (2026: 3115).",
+      "confidence": "extracted-value",
+      "id": "4dfe788ba22bd6d8",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "generalCredit.phaseOutStart",
+      "existingValue": null,
+      "proposedValue": 30910,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes general credit phase-out start = 30910 for 2027, a tax year without NetWorth data yet (2026: 29736).",
+      "confidence": "extracted-value",
+      "id": "dd45eb21a792554f",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "generalCredit.phaseOutRate",
+      "existingValue": null,
+      "proposedValue": 0.0634,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes general credit phase-out rate = 0.0634 for 2027, a tax year without NetWorth data yet (2026: 0.06398).",
+      "confidence": "extracted-value",
+      "id": "28ecdf5c4d0ab6d1",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "labourCredit.3.base",
+      "existingValue": null,
+      "proposedValue": 5791,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes labour credit (max) = 5791 for 2027, a tax year without NetWorth data yet (2026: 5685).",
+      "confidence": "extracted-value",
+      "id": "ed74cb709e5ff37d",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "labourCredit.3.upTo",
+      "existingValue": null,
+      "proposedValue": 136740,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.belastingdienst.nl/wps/wcm/connect/nl/voorlopige-aanslag/content/voorlopige-aanslag-tarieven-en-heffingskortingen",
+      "publicationDate": "Fri, 01 Jan 2027 14:53:14 GMT",
+      "explanation": "Belastingdienst publishes labour credit end of phase-out = 136740 for 2027, a tax year without NetWorth data yet (2026: 132920).",
+      "confidence": "extracted-value",
+      "id": "e4604543e4f9e29b",
+      "country": "NL",
+      "sourceId": "nl-belastingdienst-tarieven",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "local-tax",
+      "kind": "new-regulation",
+      "rulePath": "municipalities",
+      "existingValue": null,
+      "proposedValue": [
+        {
+          "id": "ale",
+          "name": "Ale",
+          "municipalRate": 32.8,
+          "burialRate": 0.293,
+          "churchRate": 1.133
+        },
+        {
+          "id": "alingsaas",
+          "name": "Alingsås",
+          "municipalRate": 32.84,
+          "burialRate": 0.293,
+          "churchRate": 1.228
+        },
+        {
+          "id": "alvesta",
+          "name": "Alvesta",
+          "municipalRate": 33.42,
+          "burialRate": 0.293,
+          "churchRate": 1.297
+        },
+        {
+          "id": "aneby",
+          "name": "Aneby",
+          "municipalRate": 33.85,
+          "burialRate": 0.293,
+          "churchRate": 1.42
+        },
+        {
+          "id": "arboga",
+          "name": "Arboga",
+          "municipalRate": 34.04,
+          "burialRate": 0.293,
+          "churchRate": 1.31
+        },
+        {
+          "id": "arjeplog",
+          "name": "Arjeplog",
+          "municipalRate": 34.84,
+          "burialRate": 0.293,
+          "churchRate": 1.25
+        },
+        {
+          "id": "arvidsjaur",
+          "name": "Arvidsjaur",
+          "municipalRate": 34.14,
+          "burialRate": 0.293,
+          "churchRate": 1.25
+        },
+        {
+          "id": "arvika",
+          "name": "Arvika",
+          "municipalRate": 33.93,
+          "burialRate": 0.293,
+          "churchRate": 1.285
+        },
+        {
+          "id": "askersund",
+          "name": "Askersund",
+          "municipalRate": 33.9,
+          "burialRate": 0.293,
+          "churchRate": 1.1
+        },
+        {
+          "id": "avesta",
+          "name": "Avesta",
+          "municipalRate": 33.85,
+          "burialRate": 0.293,
+          "churchRate": 1.243
+        },
+        {
+          "id": "bengtsfors",
+          "name": "Bengtsfors",
+          "municipalRate": 34.4,
+          "burialRate": 0.293,
+          "churchRate": 1.553
+        },
+        {
+          "id": "berg",
+          "name": "Berg",
+          "municipalRate": 34.22,
+          "burialRate": 0.293,
+          "churchRate": 1.558
+        },
+        {
+          "id": "bjurholm",
+          "name": "Bjurholm",
+          "municipalRate": 35,
+          "burialRate": 0.293,
+          "churchRate": 1.01
+        },
+        {
+          "id": "bjuv",
+          "name": "Bjuv",
+          "municipalRate": 32.17,
+          "burialRate": 0.293,
+          "churchRate": 1.185
+        },
+        {
+          "id": "boden",
+          "name": "Boden",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 0.95
+        },
+        {
+          "id": "bollebygd",
+          "name": "Bollebygd",
+          "municipalRate": 33.07,
+          "burialRate": 0.293,
+          "churchRate": 1.2
+        },
+        {
+          "id": "bollnaes",
+          "name": "Bollnäs",
+          "municipalRate": 33.37,
+          "burialRate": 0.293,
+          "churchRate": 1.02
+        },
+        {
+          "id": "borgholm",
+          "name": "Borgholm",
+          "municipalRate": 33.44,
+          "burialRate": 0.293,
+          "churchRate": 1.54
+        },
+        {
+          "id": "borlaenge",
+          "name": "Borlänge",
+          "municipalRate": 34.3,
+          "burialRate": 0.293,
+          "churchRate": 0.88
+        },
+        {
+          "id": "boraas",
+          "name": "Borås",
+          "municipalRate": 32.79,
+          "burialRate": 0.293,
+          "churchRate": 1.235
+        },
+        {
+          "id": "botkyrka",
+          "name": "Botkyrka",
+          "municipalRate": 32.18,
+          "burialRate": 0.293,
+          "churchRate": 0.98
+        },
+        {
+          "id": "boxholm",
+          "name": "Boxholm",
+          "municipalRate": 33.37,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "bromoella",
+          "name": "Bromölla",
+          "municipalRate": 33.74,
+          "burialRate": 0.293,
+          "churchRate": 1.09
+        },
+        {
+          "id": "braecke",
+          "name": "Bräcke",
+          "municipalRate": 35.09,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "burloev",
+          "name": "Burlöv",
+          "municipalRate": 31.27,
+          "burialRate": 0.293,
+          "churchRate": 0.85
+        },
+        {
+          "id": "baastad",
+          "name": "Båstad",
+          "municipalRate": 31.41,
+          "burialRate": 0.293,
+          "churchRate": 1.355
+        },
+        {
+          "id": "dals-ed",
+          "name": "Dals-Ed",
+          "municipalRate": 34.69,
+          "burialRate": 0.293,
+          "churchRate": 1.625
+        },
+        {
+          "id": "danderyd",
+          "name": "Danderyd",
+          "municipalRate": 30.43,
+          "burialRate": 0.293,
+          "churchRate": 0.73
+        },
+        {
+          "id": "degerfors",
+          "name": "Degerfors",
+          "municipalRate": 34.95,
+          "burialRate": 0.293,
+          "churchRate": 0.925
+        },
+        {
+          "id": "dorotea",
+          "name": "Dorotea",
+          "municipalRate": 35.65,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "eda",
+          "name": "Eda",
+          "municipalRate": 34.55,
+          "burialRate": 0.293,
+          "churchRate": 1.325
+        },
+        {
+          "id": "ekeroe",
+          "name": "Ekerö",
+          "municipalRate": 31.4,
+          "burialRate": 0.293,
+          "churchRate": 0.977
+        },
+        {
+          "id": "eksjoe",
+          "name": "Eksjö",
+          "municipalRate": 34.02,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "emmaboda",
+          "name": "Emmaboda",
+          "municipalRate": 33.82,
+          "burialRate": 0.293,
+          "churchRate": 1.2
+        },
+        {
+          "id": "enkoeping",
+          "name": "Enköping",
+          "municipalRate": 33.05,
+          "burialRate": 0.293,
+          "churchRate": 1.178
+        },
+        {
+          "id": "eskilstuna",
+          "name": "Eskilstuna",
+          "municipalRate": 33.55,
+          "burialRate": 0.293,
+          "churchRate": 1.031
+        },
+        {
+          "id": "esloev",
+          "name": "Eslöv",
+          "municipalRate": 31.72,
+          "burialRate": 0.293,
+          "churchRate": 1.038
+        },
+        {
+          "id": "essunga",
+          "name": "Essunga",
+          "municipalRate": 33.65,
+          "burialRate": 0.293,
+          "churchRate": 1.462
+        },
+        {
+          "id": "fagersta",
+          "name": "Fagersta",
+          "municipalRate": 33.74,
+          "burialRate": 0.293,
+          "churchRate": 1.28
+        },
+        {
+          "id": "falkenberg",
+          "name": "Falkenberg",
+          "municipalRate": 32.5,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "falkoeping",
+          "name": "Falköping",
+          "municipalRate": 33.43,
+          "burialRate": 0.293,
+          "churchRate": 1.51
+        },
+        {
+          "id": "falun",
+          "name": "Falun",
+          "municipalRate": 33.95,
+          "burialRate": 0.293,
+          "churchRate": 1.131
+        },
+        {
+          "id": "filipstad",
+          "name": "Filipstad",
+          "municipalRate": 34.55,
+          "burialRate": 0.293,
+          "churchRate": 1.365
+        },
+        {
+          "id": "finspaang",
+          "name": "Finspång",
+          "municipalRate": 33.7,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "flen",
+          "name": "Flen",
+          "municipalRate": 33.8,
+          "burialRate": 0.293,
+          "churchRate": 1.382
+        },
+        {
+          "id": "forshaga",
+          "name": "Forshaga",
+          "municipalRate": 34.63,
+          "burialRate": 0.293,
+          "churchRate": 1.105
+        },
+        {
+          "id": "faergelanda",
+          "name": "Färgelanda",
+          "municipalRate": 34.39,
+          "burialRate": 0.293,
+          "churchRate": 1.215
+        },
+        {
+          "id": "gagnef",
+          "name": "Gagnef",
+          "municipalRate": 34.17,
+          "burialRate": 0.293,
+          "churchRate": 1.23
+        },
+        {
+          "id": "gislaved",
+          "name": "Gislaved",
+          "municipalRate": 33.75,
+          "burialRate": 0.293,
+          "churchRate": 1.18
+        },
+        {
+          "id": "gnesta",
+          "name": "Gnesta",
+          "municipalRate": 33.65,
+          "burialRate": 0.293,
+          "churchRate": 1.315
+        },
+        {
+          "id": "gnosjoe",
+          "name": "Gnosjö",
+          "municipalRate": 34,
+          "burialRate": 0.293,
+          "churchRate": 1.467
+        },
+        {
+          "id": "gotland",
+          "name": "Gotland",
+          "municipalRate": 33.6,
+          "burialRate": 0.293,
+          "churchRate": 1.727
+        },
+        {
+          "id": "grums",
+          "name": "Grums",
+          "municipalRate": 34.78,
+          "burialRate": 0.293,
+          "churchRate": 1.295
+        },
+        {
+          "id": "graestorp",
+          "name": "Grästorp",
+          "municipalRate": 33.47,
+          "burialRate": 0.293,
+          "churchRate": 1.155
+        },
+        {
+          "id": "gullspaang",
+          "name": "Gullspång",
+          "municipalRate": 33.97,
+          "burialRate": 0.293,
+          "churchRate": 1.305
+        },
+        {
+          "id": "gaellivare",
+          "name": "Gällivare",
+          "municipalRate": 33.89,
+          "burialRate": 0.293,
+          "churchRate": 0.92
+        },
+        {
+          "id": "gaevle",
+          "name": "Gävle",
+          "municipalRate": 33.77,
+          "burialRate": 0.293,
+          "churchRate": 0.998
+        },
+        {
+          "id": "goeteborg",
+          "name": "Göteborg",
+          "municipalRate": 32.6,
+          "burialRate": 0.293,
+          "churchRate": 0.85
+        },
+        {
+          "id": "goetene",
+          "name": "Götene",
+          "municipalRate": 33.6,
+          "burialRate": 0.293,
+          "churchRate": 1.365
+        },
+        {
+          "id": "habo",
+          "name": "Habo",
+          "municipalRate": 33.93,
+          "burialRate": 0.293,
+          "churchRate": 1.185
+        },
+        {
+          "id": "hagfors",
+          "name": "Hagfors",
+          "municipalRate": 34.28,
+          "burialRate": 0.293,
+          "churchRate": 1.195
+        },
+        {
+          "id": "hallsberg",
+          "name": "Hallsberg",
+          "municipalRate": 33.6,
+          "burialRate": 0.293,
+          "churchRate": 1.163
+        },
+        {
+          "id": "hallstahammar",
+          "name": "Hallstahammar",
+          "municipalRate": 33.44,
+          "burialRate": 0.293,
+          "churchRate": 1.12
+        },
+        {
+          "id": "halmstad",
+          "name": "Halmstad",
+          "municipalRate": 32.38,
+          "burialRate": 0.293,
+          "churchRate": 1.251
+        },
+        {
+          "id": "hammaroe",
+          "name": "Hammarö",
+          "municipalRate": 35.05,
+          "burialRate": 0.293,
+          "churchRate": 0.825
+        },
+        {
+          "id": "haninge",
+          "name": "Haninge",
+          "municipalRate": 31.23,
+          "burialRate": 0.293,
+          "churchRate": 0.85
+        },
+        {
+          "id": "haparanda",
+          "name": "Haparanda",
+          "municipalRate": 33.84,
+          "burialRate": 0.293,
+          "churchRate": 1.03
+        },
+        {
+          "id": "heby",
+          "name": "Heby",
+          "municipalRate": 34.21,
+          "burialRate": 0.293,
+          "churchRate": 1.371
+        },
+        {
+          "id": "hedemora",
+          "name": "Hedemora",
+          "municipalRate": 34.05,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "helsingborg",
+          "name": "Helsingborg",
+          "municipalRate": 31.39,
+          "burialRate": 0.293,
+          "churchRate": 1.043
+        },
+        {
+          "id": "herrljunga",
+          "name": "Herrljunga",
+          "municipalRate": 33.52,
+          "burialRate": 0.293,
+          "churchRate": 1.373
+        },
+        {
+          "id": "hjo",
+          "name": "Hjo",
+          "municipalRate": 33.48,
+          "burialRate": 0.293,
+          "churchRate": 1.155
+        },
+        {
+          "id": "hofors",
+          "name": "Hofors",
+          "municipalRate": 34.37,
+          "burialRate": 0.293,
+          "churchRate": 1.32
+        },
+        {
+          "id": "huddinge",
+          "name": "Huddinge",
+          "municipalRate": 31.66,
+          "burialRate": 0.293,
+          "churchRate": 0.8
+        },
+        {
+          "id": "hudiksvall",
+          "name": "Hudiksvall",
+          "municipalRate": 33.12,
+          "burialRate": 0.293,
+          "churchRate": 1.1
+        },
+        {
+          "id": "hultsfred",
+          "name": "Hultsfred",
+          "municipalRate": 33.77,
+          "burialRate": 0.293,
+          "churchRate": 1.4
+        },
+        {
+          "id": "hylte",
+          "name": "Hylte",
+          "municipalRate": 33.85,
+          "burialRate": 0.293,
+          "churchRate": 1.62
+        },
+        {
+          "id": "haabo",
+          "name": "Håbo",
+          "municipalRate": 33.3,
+          "burialRate": 0.293,
+          "churchRate": 1.12
+        },
+        {
+          "id": "haellefors",
+          "name": "Hällefors",
+          "municipalRate": 34.1,
+          "burialRate": 0.293,
+          "churchRate": 1.46
+        },
+        {
+          "id": "haerjedalen",
+          "name": "Härjedalen",
+          "municipalRate": 34.17,
+          "burialRate": 0.293,
+          "churchRate": 1.85
+        },
+        {
+          "id": "haernoesand",
+          "name": "Härnösand",
+          "municipalRate": 34.63,
+          "burialRate": 0.293,
+          "churchRate": 1.47
+        },
+        {
+          "id": "haerryda",
+          "name": "Härryda",
+          "municipalRate": 31.88,
+          "burialRate": 0.293,
+          "churchRate": 1.098
+        },
+        {
+          "id": "haessleholm",
+          "name": "Hässleholm",
+          "municipalRate": 32.38,
+          "burialRate": 0.293,
+          "churchRate": 1.266
+        },
+        {
+          "id": "hoeganaes",
+          "name": "Höganäs",
+          "municipalRate": 30.91,
+          "burialRate": 0.293,
+          "churchRate": 1.06
+        },
+        {
+          "id": "hoegsby",
+          "name": "Högsby",
+          "municipalRate": 34.07,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "hoerby",
+          "name": "Hörby",
+          "municipalRate": 32.26,
+          "burialRate": 0.293,
+          "churchRate": 1.13
+        },
+        {
+          "id": "hoeoer",
+          "name": "Höör",
+          "municipalRate": 32.13,
+          "burialRate": 0.293,
+          "churchRate": 1.23
+        },
+        {
+          "id": "jokkmokk",
+          "name": "Jokkmokk",
+          "municipalRate": 34.29,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "jaerfaella",
+          "name": "Järfälla",
+          "municipalRate": 31.47,
+          "burialRate": 0.293,
+          "churchRate": 0.69
+        },
+        {
+          "id": "joenkoeping",
+          "name": "Jönköping",
+          "municipalRate": 33.4,
+          "burialRate": 0.293,
+          "churchRate": 1.297
+        },
+        {
+          "id": "kalix",
+          "name": "Kalix",
+          "municipalRate": 33.89,
+          "burialRate": 0.293,
+          "churchRate": 0.98
+        },
+        {
+          "id": "kalmar",
+          "name": "Kalmar",
+          "municipalRate": 33.67,
+          "burialRate": 0.293,
+          "churchRate": 1.23
+        },
+        {
+          "id": "karlsborg",
+          "name": "Karlsborg",
+          "municipalRate": 32.8,
+          "burialRate": 0.293,
+          "churchRate": 1.315
+        },
+        {
+          "id": "karlshamn",
+          "name": "Karlshamn",
+          "municipalRate": 33.8,
+          "burialRate": 0.293,
+          "churchRate": 1.057
+        },
+        {
+          "id": "karlskoga",
+          "name": "Karlskoga",
+          "municipalRate": 34.05,
+          "burialRate": 0.293,
+          "churchRate": 0.925
+        },
+        {
+          "id": "karlskrona",
+          "name": "Karlskrona",
+          "municipalRate": 33.69,
+          "burialRate": 0.293,
+          "churchRate": 1.061
+        },
+        {
+          "id": "karlstad",
+          "name": "Karlstad",
+          "municipalRate": 33.55,
+          "burialRate": 0.293,
+          "churchRate": 0.999
+        },
+        {
+          "id": "katrineholm",
+          "name": "Katrineholm",
+          "municipalRate": 33.65,
+          "burialRate": 0.293,
+          "churchRate": 1.305
+        },
+        {
+          "id": "kil",
+          "name": "Kil",
+          "municipalRate": 34.63,
+          "burialRate": 0.293,
+          "churchRate": 1.115
+        },
+        {
+          "id": "kinda",
+          "name": "Kinda",
+          "municipalRate": 33,
+          "burialRate": 0.293,
+          "churchRate": 1.317
+        },
+        {
+          "id": "kiruna",
+          "name": "Kiruna",
+          "municipalRate": 34.39,
+          "burialRate": 0.293,
+          "churchRate": 0.99
+        },
+        {
+          "id": "klippan",
+          "name": "Klippan",
+          "municipalRate": 31.93,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "knivsta",
+          "name": "Knivsta",
+          "municipalRate": 32.62,
+          "burialRate": 0.293,
+          "churchRate": 1.03
+        },
+        {
+          "id": "kramfors",
+          "name": "Kramfors",
+          "municipalRate": 34.43,
+          "burialRate": 0.293,
+          "churchRate": 1.6
+        },
+        {
+          "id": "kristianstad",
+          "name": "Kristianstad",
+          "municipalRate": 32.64,
+          "burialRate": 0.293,
+          "churchRate": 1.216
+        },
+        {
+          "id": "kristinehamn",
+          "name": "Kristinehamn",
+          "municipalRate": 34.25,
+          "burialRate": 0.293,
+          "churchRate": 1.175
+        },
+        {
+          "id": "krokom",
+          "name": "Krokom",
+          "municipalRate": 33.82,
+          "burialRate": 0.293,
+          "churchRate": 1.412
+        },
+        {
+          "id": "kumla",
+          "name": "Kumla",
+          "municipalRate": 33.59,
+          "burialRate": 0.293,
+          "churchRate": 1.03
+        },
+        {
+          "id": "kungsbacka",
+          "name": "Kungsbacka",
+          "municipalRate": 32.58,
+          "burialRate": 0.293,
+          "churchRate": 1.257
+        },
+        {
+          "id": "kungsoer",
+          "name": "Kungsör",
+          "municipalRate": 33.66,
+          "burialRate": 0.293,
+          "churchRate": 1.28
+        },
+        {
+          "id": "kungaelv",
+          "name": "Kungälv",
+          "municipalRate": 32.92,
+          "burialRate": 0.293,
+          "churchRate": 1.124
+        },
+        {
+          "id": "kaevlinge",
+          "name": "Kävlinge",
+          "municipalRate": 29.59,
+          "burialRate": 0.293,
+          "churchRate": 1.073
+        },
+        {
+          "id": "koeping",
+          "name": "Köping",
+          "municipalRate": 33.79,
+          "burialRate": 0.293,
+          "churchRate": 1.05
+        },
+        {
+          "id": "laholm",
+          "name": "Laholm",
+          "municipalRate": 32.8,
+          "burialRate": 0.293,
+          "churchRate": 1.253
+        },
+        {
+          "id": "landskrona",
+          "name": "Landskrona",
+          "municipalRate": 31.42,
+          "burialRate": 0.293,
+          "churchRate": 1.037
+        },
+        {
+          "id": "laxaa",
+          "name": "Laxå",
+          "municipalRate": 34.75,
+          "burialRate": 0.293,
+          "churchRate": 1.39
+        },
+        {
+          "id": "lekeberg",
+          "name": "Lekeberg",
+          "municipalRate": 33.48,
+          "burialRate": 0.293,
+          "churchRate": 1.13
+        },
+        {
+          "id": "leksand",
+          "name": "Leksand",
+          "municipalRate": 33.7,
+          "burialRate": 0.293,
+          "churchRate": 1.36
+        },
+        {
+          "id": "lerum",
+          "name": "Lerum",
+          "municipalRate": 32.03,
+          "burialRate": 0.293,
+          "churchRate": 1.053
+        },
+        {
+          "id": "lessebo",
+          "name": "Lessebo",
+          "municipalRate": 33.81,
+          "burialRate": 0.293,
+          "churchRate": 1.33
+        },
+        {
+          "id": "lidingoe",
+          "name": "Lidingö",
+          "municipalRate": 29.37,
+          "burialRate": 0.293,
+          "churchRate": 0.67
+        },
+        {
+          "id": "lidkoeping",
+          "name": "Lidköping",
+          "municipalRate": 32.74,
+          "burialRate": 0.293,
+          "churchRate": 1.442
+        },
+        {
+          "id": "lilla-edet",
+          "name": "Lilla Edet",
+          "municipalRate": 33.85,
+          "burialRate": 0.293,
+          "churchRate": 1.313
+        },
+        {
+          "id": "lindesberg",
+          "name": "Lindesberg",
+          "municipalRate": 34.35,
+          "burialRate": 0.293,
+          "churchRate": 1.38
+        },
+        {
+          "id": "linkoeping",
+          "name": "Linköping",
+          "municipalRate": 31.75,
+          "burialRate": 0.293,
+          "churchRate": 1.209
+        },
+        {
+          "id": "ljungby",
+          "name": "Ljungby",
+          "municipalRate": 33.07,
+          "burialRate": 0.293,
+          "churchRate": 1.348
+        },
+        {
+          "id": "ljusdal",
+          "name": "Ljusdal",
+          "municipalRate": 33.87,
+          "burialRate": 0.293,
+          "churchRate": 1.11
+        },
+        {
+          "id": "ljusnarsberg",
+          "name": "Ljusnarsberg",
+          "municipalRate": 33.55,
+          "burialRate": 0.293,
+          "churchRate": 1.38
+        },
+        {
+          "id": "lomma",
+          "name": "Lomma",
+          "municipalRate": 30.62,
+          "burialRate": 0.293,
+          "churchRate": 0.95
+        },
+        {
+          "id": "ludvika",
+          "name": "Ludvika",
+          "municipalRate": 33.95,
+          "burialRate": 0.293,
+          "churchRate": 1.155
+        },
+        {
+          "id": "luleaa",
+          "name": "Luleå",
+          "municipalRate": 33.84,
+          "burialRate": 0.293,
+          "churchRate": 1.043
+        },
+        {
+          "id": "lund",
+          "name": "Lund",
+          "municipalRate": 32.42,
+          "burialRate": 0.293,
+          "churchRate": 1.031
+        },
+        {
+          "id": "lycksele",
+          "name": "Lycksele",
+          "municipalRate": 34.9,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "lysekil",
+          "name": "Lysekil",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 1.29
+        },
+        {
+          "id": "malmoe",
+          "name": "Malmö",
+          "municipalRate": 32.72,
+          "burialRate": 0.293,
+          "churchRate": 0.93
+        },
+        {
+          "id": "malung-saelen",
+          "name": "Malung-Sälen",
+          "municipalRate": 34.35,
+          "burialRate": 0.293,
+          "churchRate": 1.295
+        },
+        {
+          "id": "malaa",
+          "name": "Malå",
+          "municipalRate": 35.2,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "mariestad",
+          "name": "Mariestad",
+          "municipalRate": 32.74,
+          "burialRate": 0.293,
+          "churchRate": 1.275
+        },
+        {
+          "id": "mark",
+          "name": "Mark",
+          "municipalRate": 32.99,
+          "burialRate": 0.293,
+          "churchRate": 1.366
+        },
+        {
+          "id": "markaryd",
+          "name": "Markaryd",
+          "municipalRate": 33.31,
+          "burialRate": 0.293,
+          "churchRate": 1.245
+        },
+        {
+          "id": "mellerud",
+          "name": "Mellerud",
+          "municipalRate": 34.08,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "mjoelby",
+          "name": "Mjölby",
+          "municipalRate": 33.45,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "mora",
+          "name": "Mora",
+          "municipalRate": 34.22,
+          "burialRate": 0.293,
+          "churchRate": 1.18
+        },
+        {
+          "id": "motala",
+          "name": "Motala",
+          "municipalRate": 33.25,
+          "burialRate": 0.293,
+          "churchRate": 1.159
+        },
+        {
+          "id": "mullsjoe",
+          "name": "Mullsjö",
+          "municipalRate": 34.1,
+          "burialRate": 0.293,
+          "churchRate": 1.235
+        },
+        {
+          "id": "munkedal",
+          "name": "Munkedal",
+          "municipalRate": 34.86,
+          "burialRate": 0.293,
+          "churchRate": 1.31
+        },
+        {
+          "id": "munkfors",
+          "name": "Munkfors",
+          "municipalRate": 34.3,
+          "burialRate": 0.293,
+          "churchRate": 1.105
+        },
+        {
+          "id": "moelndal",
+          "name": "Mölndal",
+          "municipalRate": 31.99,
+          "burialRate": 0.293,
+          "churchRate": 0.823
+        },
+        {
+          "id": "moensteraas",
+          "name": "Mönsterås",
+          "municipalRate": 34.07,
+          "burialRate": 0.293,
+          "churchRate": 1.107
+        },
+        {
+          "id": "moerbylaanga",
+          "name": "Mörbylånga",
+          "municipalRate": 34.07,
+          "burialRate": 0.293,
+          "churchRate": 1.55
+        },
+        {
+          "id": "nacka",
+          "name": "Nacka",
+          "municipalRate": 30.06,
+          "burialRate": 0.293,
+          "churchRate": 0.86
+        },
+        {
+          "id": "nora",
+          "name": "Nora",
+          "municipalRate": 34.3,
+          "burialRate": 0.293,
+          "churchRate": 1.46
+        },
+        {
+          "id": "norberg",
+          "name": "Norberg",
+          "municipalRate": 34.29,
+          "burialRate": 0.293,
+          "churchRate": 1.39
+        },
+        {
+          "id": "nordanstig",
+          "name": "Nordanstig",
+          "municipalRate": 34.02,
+          "burialRate": 0.293,
+          "churchRate": 1.275
+        },
+        {
+          "id": "nordmaling",
+          "name": "Nordmaling",
+          "municipalRate": 35.1,
+          "burialRate": 0.293,
+          "churchRate": 1.2
+        },
+        {
+          "id": "norrkoeping",
+          "name": "Norrköping",
+          "municipalRate": 33.3,
+          "burialRate": 0.293,
+          "churchRate": 1.19
+        },
+        {
+          "id": "norrtaelje",
+          "name": "Norrtälje",
+          "municipalRate": 32,
+          "burialRate": 0.293,
+          "churchRate": 1.114
+        },
+        {
+          "id": "norsjoe",
+          "name": "Norsjö",
+          "municipalRate": 35.2,
+          "burialRate": 0.293,
+          "churchRate": 1.1
+        },
+        {
+          "id": "nybro",
+          "name": "Nybro",
+          "municipalRate": 34.19,
+          "burialRate": 0.293,
+          "churchRate": 1.17
+        },
+        {
+          "id": "nykvarn",
+          "name": "Nykvarn",
+          "municipalRate": 32,
+          "burialRate": 0.293,
+          "churchRate": 1.08
+        },
+        {
+          "id": "nykoeping",
+          "name": "Nyköping",
+          "municipalRate": 32.95,
+          "burialRate": 0.293,
+          "churchRate": 1.418
+        },
+        {
+          "id": "nynaeshamn",
+          "name": "Nynäshamn",
+          "municipalRate": 32.13,
+          "burialRate": 0.293,
+          "churchRate": 0.947
+        },
+        {
+          "id": "naessjoe",
+          "name": "Nässjö",
+          "municipalRate": 34.3,
+          "burialRate": 0.293,
+          "churchRate": 0.986
+        },
+        {
+          "id": "ockelbo",
+          "name": "Ockelbo",
+          "municipalRate": 34.27,
+          "burialRate": 0.293,
+          "churchRate": 1.21
+        },
+        {
+          "id": "olofstroem",
+          "name": "Olofström",
+          "municipalRate": 33.75,
+          "burialRate": 0.293,
+          "churchRate": 1.165
+        },
+        {
+          "id": "orsa",
+          "name": "Orsa",
+          "municipalRate": 34.2,
+          "burialRate": 0.293,
+          "churchRate": 1.38
+        },
+        {
+          "id": "orust",
+          "name": "Orust",
+          "municipalRate": 33.59,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "osby",
+          "name": "Osby",
+          "municipalRate": 33.99,
+          "burialRate": 0.293,
+          "churchRate": 1.07
+        },
+        {
+          "id": "oskarshamn",
+          "name": "Oskarshamn",
+          "municipalRate": 34.21,
+          "burialRate": 0.293,
+          "churchRate": 1.267
+        },
+        {
+          "id": "ovanaaker",
+          "name": "Ovanåker",
+          "municipalRate": 33.37,
+          "burialRate": 0.293,
+          "churchRate": 1.21
+        },
+        {
+          "id": "oxeloesund",
+          "name": "Oxelösund",
+          "municipalRate": 33.75,
+          "burialRate": 0.293,
+          "churchRate": 1.17
+        },
+        {
+          "id": "pajala",
+          "name": "Pajala",
+          "municipalRate": 34.74,
+          "burialRate": 0.293,
+          "churchRate": 1.257
+        },
+        {
+          "id": "partille",
+          "name": "Partille",
+          "municipalRate": 31.36,
+          "burialRate": 0.293,
+          "churchRate": 1.05
+        },
+        {
+          "id": "perstorp",
+          "name": "Perstorp",
+          "municipalRate": 32.99,
+          "burialRate": 0.293,
+          "churchRate": 1.2
+        },
+        {
+          "id": "piteaa",
+          "name": "Piteå",
+          "municipalRate": 33.59,
+          "burialRate": 0.293,
+          "churchRate": 1.037
+        },
+        {
+          "id": "ragunda",
+          "name": "Ragunda",
+          "municipalRate": 34.92,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "robertsfors",
+          "name": "Robertsfors",
+          "municipalRate": 35,
+          "burialRate": 0.293,
+          "churchRate": 1.17
+        },
+        {
+          "id": "ronneby",
+          "name": "Ronneby",
+          "municipalRate": 33.68,
+          "burialRate": 0.293,
+          "churchRate": 1.12
+        },
+        {
+          "id": "raettvik",
+          "name": "Rättvik",
+          "municipalRate": 33.7,
+          "burialRate": 0.293,
+          "churchRate": 1.32
+        },
+        {
+          "id": "sala",
+          "name": "Sala",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 1.244
+        },
+        {
+          "id": "salem",
+          "name": "Salem",
+          "municipalRate": 31.8,
+          "burialRate": 0.293,
+          "churchRate": 0.849
+        },
+        {
+          "id": "sandviken",
+          "name": "Sandviken",
+          "municipalRate": 33.12,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "sigtuna",
+          "name": "Sigtuna",
+          "municipalRate": 31.68,
+          "burialRate": 0.293,
+          "churchRate": 0.968
+        },
+        {
+          "id": "simrishamn",
+          "name": "Simrishamn",
+          "municipalRate": 31.69,
+          "burialRate": 0.293,
+          "churchRate": 1.343
+        },
+        {
+          "id": "sjoebo",
+          "name": "Sjöbo",
+          "municipalRate": 32.1,
+          "burialRate": 0.293,
+          "churchRate": 1.12
+        },
+        {
+          "id": "skara",
+          "name": "Skara",
+          "municipalRate": 33.38,
+          "burialRate": 0.293,
+          "churchRate": 1.265
+        },
+        {
+          "id": "skellefteaa",
+          "name": "Skellefteå",
+          "municipalRate": 34.45,
+          "burialRate": 0.293,
+          "churchRate": 1.149
+        },
+        {
+          "id": "skinnskatteberg",
+          "name": "Skinnskatteberg",
+          "municipalRate": 34.09,
+          "burialRate": 0.293,
+          "churchRate": 1.38
+        },
+        {
+          "id": "skurup",
+          "name": "Skurup",
+          "municipalRate": 31.6,
+          "burialRate": 0.293,
+          "churchRate": 1.233
+        },
+        {
+          "id": "skoevde",
+          "name": "Skövde",
+          "municipalRate": 33.09,
+          "burialRate": 0.293,
+          "churchRate": 1.335
+        },
+        {
+          "id": "smedjebacken",
+          "name": "Smedjebacken",
+          "municipalRate": 34.34,
+          "burialRate": 0.293,
+          "churchRate": 1.228
+        },
+        {
+          "id": "sollefteaa",
+          "name": "Sollefteå",
+          "municipalRate": 34.68,
+          "burialRate": 0.293,
+          "churchRate": 1.47
+        },
+        {
+          "id": "sollentuna",
+          "name": "Sollentuna",
+          "municipalRate": 30.25,
+          "burialRate": 0.293,
+          "churchRate": 0.8
+        },
+        {
+          "id": "solna",
+          "name": "Solna",
+          "municipalRate": 29.65,
+          "burialRate": 0.293,
+          "churchRate": 0.79
+        },
+        {
+          "id": "sorsele",
+          "name": "Sorsele",
+          "municipalRate": 35.45,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "sotenaes",
+          "name": "Sotenäs",
+          "municipalRate": 33.47,
+          "burialRate": 0.293,
+          "churchRate": 1.33
+        },
+        {
+          "id": "staffanstorp",
+          "name": "Staffanstorp",
+          "municipalRate": 30.12,
+          "burialRate": 0.293,
+          "churchRate": 1.03
+        },
+        {
+          "id": "stenungsund",
+          "name": "Stenungsund",
+          "municipalRate": 33.12,
+          "burialRate": 0.293,
+          "churchRate": 1.2
+        },
+        {
+          "id": "stockholm",
+          "name": "Stockholm",
+          "municipalRate": 30.5,
+          "burialRate": 0.08,
+          "churchRate": 0.905
+        },
+        {
+          "id": "storfors",
+          "name": "Storfors",
+          "municipalRate": 34.98,
+          "burialRate": 0.293,
+          "churchRate": 1.335
+        },
+        {
+          "id": "storuman",
+          "name": "Storuman",
+          "municipalRate": 34.95,
+          "burialRate": 0.293,
+          "churchRate": 1.375
+        },
+        {
+          "id": "straengnaes",
+          "name": "Strängnäs",
+          "municipalRate": 33.2,
+          "burialRate": 0.293,
+          "churchRate": 1.258
+        },
+        {
+          "id": "stroemstad",
+          "name": "Strömstad",
+          "municipalRate": 33.39,
+          "burialRate": 0.293,
+          "churchRate": 1.22
+        },
+        {
+          "id": "stroemsund",
+          "name": "Strömsund",
+          "municipalRate": 34.92,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "sundbyberg",
+          "name": "Sundbyberg",
+          "municipalRate": 31.53,
+          "burialRate": 0.293,
+          "churchRate": 0.725
+        },
+        {
+          "id": "sundsvall",
+          "name": "Sundsvall",
+          "municipalRate": 33.88,
+          "burialRate": 0.293,
+          "churchRate": 1.34
+        },
+        {
+          "id": "sunne",
+          "name": "Sunne",
+          "municipalRate": 33.65,
+          "burialRate": 0.293,
+          "churchRate": 1.307
+        },
+        {
+          "id": "surahammar",
+          "name": "Surahammar",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 1.18
+        },
+        {
+          "id": "svaloev",
+          "name": "Svalöv",
+          "municipalRate": 31.92,
+          "burialRate": 0.293,
+          "churchRate": 1.31
+        },
+        {
+          "id": "svedala",
+          "name": "Svedala",
+          "municipalRate": 31.42,
+          "burialRate": 0.293,
+          "churchRate": 0.95
+        },
+        {
+          "id": "svenljunga",
+          "name": "Svenljunga",
+          "municipalRate": 33.53,
+          "burialRate": 0.293,
+          "churchRate": 1.47
+        },
+        {
+          "id": "saeffle",
+          "name": "Säffle",
+          "municipalRate": 33.8,
+          "burialRate": 0.293,
+          "churchRate": 1.485
+        },
+        {
+          "id": "saeter",
+          "name": "Säter",
+          "municipalRate": 34.2,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "saevsjoe",
+          "name": "Sävsjö",
+          "municipalRate": 33.68,
+          "burialRate": 0.293,
+          "churchRate": 1.25
+        },
+        {
+          "id": "soederhamn",
+          "name": "Söderhamn",
+          "municipalRate": 33.17,
+          "burialRate": 0.293,
+          "churchRate": 1.158
+        },
+        {
+          "id": "soederkoeping",
+          "name": "Söderköping",
+          "municipalRate": 33.53,
+          "burialRate": 0.293,
+          "churchRate": 1.483
+        },
+        {
+          "id": "soedertaelje",
+          "name": "Södertälje",
+          "municipalRate": 32.33,
+          "burialRate": 0.293,
+          "churchRate": 0.98
+        },
+        {
+          "id": "soelvesborg",
+          "name": "Sölvesborg",
+          "municipalRate": 33.86,
+          "burialRate": 0.293,
+          "churchRate": 0.99
+        },
+        {
+          "id": "tanum",
+          "name": "Tanum",
+          "municipalRate": 33.04,
+          "burialRate": 0.293,
+          "churchRate": 1.44
+        },
+        {
+          "id": "tibro",
+          "name": "Tibro",
+          "municipalRate": 33.19,
+          "burialRate": 0.293,
+          "churchRate": 1.025
+        },
+        {
+          "id": "tidaholm",
+          "name": "Tidaholm",
+          "municipalRate": 33.55,
+          "burialRate": 0.293,
+          "churchRate": 1.385
+        },
+        {
+          "id": "tierp",
+          "name": "Tierp",
+          "municipalRate": 33,
+          "burialRate": 0.293,
+          "churchRate": 1.458
+        },
+        {
+          "id": "timraa",
+          "name": "Timrå",
+          "municipalRate": 34.38,
+          "burialRate": 0.293,
+          "churchRate": 1.29
+        },
+        {
+          "id": "tingsryd",
+          "name": "Tingsryd",
+          "municipalRate": 34,
+          "burialRate": 0.293,
+          "churchRate": 1.5
+        },
+        {
+          "id": "tjoern",
+          "name": "Tjörn",
+          "municipalRate": 33.19,
+          "burialRate": 0.293,
+          "churchRate": 1.27
+        },
+        {
+          "id": "tomelilla",
+          "name": "Tomelilla",
+          "municipalRate": 31.79,
+          "burialRate": 0.293,
+          "churchRate": 1.29
+        },
+        {
+          "id": "torsby",
+          "name": "Torsby",
+          "municipalRate": 34.3,
+          "burialRate": 0.293,
+          "churchRate": 1.29
+        },
+        {
+          "id": "torsaas",
+          "name": "Torsås",
+          "municipalRate": 33.79,
+          "burialRate": 0.293,
+          "churchRate": 1.25
+        },
+        {
+          "id": "tranemo",
+          "name": "Tranemo",
+          "municipalRate": 32.98,
+          "burialRate": 0.293,
+          "churchRate": 1.47
+        },
+        {
+          "id": "tranaas",
+          "name": "Tranås",
+          "municipalRate": 33.77,
+          "burialRate": 0.285,
+          "churchRate": 1.1
+        },
+        {
+          "id": "trelleborg",
+          "name": "Trelleborg",
+          "municipalRate": 31.58,
+          "burialRate": 0.293,
+          "churchRate": 1.092
+        },
+        {
+          "id": "trollhaettan",
+          "name": "Trollhättan",
+          "municipalRate": 33.84,
+          "burialRate": 0.293,
+          "churchRate": 1.235
+        },
+        {
+          "id": "trosa",
+          "name": "Trosa",
+          "municipalRate": 32.73,
+          "burialRate": 0.293,
+          "churchRate": 0.98
+        },
+        {
+          "id": "tyresoe",
+          "name": "Tyresö",
+          "municipalRate": 31.78,
+          "burialRate": 0.293,
+          "churchRate": 0.82
+        },
+        {
+          "id": "taeby",
+          "name": "Täby",
+          "municipalRate": 29.83,
+          "burialRate": 0.293,
+          "churchRate": 0.78
+        },
+        {
+          "id": "toereboda",
+          "name": "Töreboda",
+          "municipalRate": 33.2,
+          "burialRate": 0.293,
+          "churchRate": 1.275
+        },
+        {
+          "id": "uddevalla",
+          "name": "Uddevalla",
+          "municipalRate": 33.64,
+          "burialRate": 0.293,
+          "churchRate": 1.224
+        },
+        {
+          "id": "ulricehamn",
+          "name": "Ulricehamn",
+          "municipalRate": 32.53,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "umeaa",
+          "name": "Umeå",
+          "municipalRate": 34.65,
+          "burialRate": 0.293,
+          "churchRate": 1.061
+        },
+        {
+          "id": "upplands-vaesby",
+          "name": "Upplands Väsby",
+          "municipalRate": 31.7,
+          "burialRate": 0.293,
+          "churchRate": 0.89
+        },
+        {
+          "id": "upplands-bro",
+          "name": "Upplands-Bro",
+          "municipalRate": 31.68,
+          "burialRate": 0.293,
+          "churchRate": 0.935
+        },
+        {
+          "id": "uppsala",
+          "name": "Uppsala",
+          "municipalRate": 32.85,
+          "burialRate": 0.293,
+          "churchRate": 1.156
+        },
+        {
+          "id": "uppvidinge",
+          "name": "Uppvidinge",
+          "municipalRate": 34.6,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "vadstena",
+          "name": "Vadstena",
+          "municipalRate": 34.35,
+          "burialRate": 0.293,
+          "churchRate": 1.253
+        },
+        {
+          "id": "vaggeryd",
+          "name": "Vaggeryd",
+          "municipalRate": 33.25,
+          "burialRate": 0.293,
+          "churchRate": 1.117
+        },
+        {
+          "id": "valdemarsvik",
+          "name": "Valdemarsvik",
+          "municipalRate": 34.03,
+          "burialRate": 0.293,
+          "churchRate": 1.35
+        },
+        {
+          "id": "vallentuna",
+          "name": "Vallentuna",
+          "municipalRate": 31.08,
+          "burialRate": 0.293,
+          "churchRate": 1.043
+        },
+        {
+          "id": "vansbro",
+          "name": "Vansbro",
+          "municipalRate": 34.18,
+          "burialRate": 0.293,
+          "churchRate": 1.43
+        },
+        {
+          "id": "vara",
+          "name": "Vara",
+          "municipalRate": 33.25,
+          "burialRate": 0.293,
+          "churchRate": 1.505
+        },
+        {
+          "id": "varberg",
+          "name": "Varberg",
+          "municipalRate": 32.43,
+          "burialRate": 0.293,
+          "churchRate": 1.308
+        },
+        {
+          "id": "vaxholm",
+          "name": "Vaxholm",
+          "municipalRate": 31.58,
+          "burialRate": 0.293,
+          "churchRate": 0.85
+        },
+        {
+          "id": "vellinge",
+          "name": "Vellinge",
+          "municipalRate": 29.68,
+          "burialRate": 0.293,
+          "churchRate": 0.93
+        },
+        {
+          "id": "vetlanda",
+          "name": "Vetlanda",
+          "municipalRate": 33.77,
+          "burialRate": 0.293,
+          "churchRate": 1.36
+        },
+        {
+          "id": "vilhelmina",
+          "name": "Vilhelmina",
+          "municipalRate": 35.5,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "vimmerby",
+          "name": "Vimmerby",
+          "municipalRate": 34.22,
+          "burialRate": 0.293,
+          "churchRate": 1.346
+        },
+        {
+          "id": "vindeln",
+          "name": "Vindeln",
+          "municipalRate": 35.2,
+          "burialRate": 0.293,
+          "churchRate": 1.22
+        },
+        {
+          "id": "vingaaker",
+          "name": "Vingåker",
+          "municipalRate": 34.2,
+          "burialRate": 0.293,
+          "churchRate": 1.05
+        },
+        {
+          "id": "vaargaarda",
+          "name": "Vårgårda",
+          "municipalRate": 33.09,
+          "burialRate": 0.293,
+          "churchRate": 1.215
+        },
+        {
+          "id": "vaenersborg",
+          "name": "Vänersborg",
+          "municipalRate": 33.69,
+          "burialRate": 0.293,
+          "churchRate": 1.237
+        },
+        {
+          "id": "vaennaes",
+          "name": "Vännäs",
+          "municipalRate": 34.95,
+          "burialRate": 0.293,
+          "churchRate": 1.01
+        },
+        {
+          "id": "vaermdoe",
+          "name": "Värmdö",
+          "municipalRate": 31.26,
+          "burialRate": 0.293,
+          "churchRate": 1.003
+        },
+        {
+          "id": "vaernamo",
+          "name": "Värnamo",
+          "municipalRate": 33.28,
+          "burialRate": 0.293,
+          "churchRate": 1.415
+        },
+        {
+          "id": "vaestervik",
+          "name": "Västervik",
+          "municipalRate": 33.02,
+          "burialRate": 0.293,
+          "churchRate": 1.446
+        },
+        {
+          "id": "vaesteraas",
+          "name": "Västerås",
+          "municipalRate": 31.99,
+          "burialRate": 0.293,
+          "churchRate": 0.96
+        },
+        {
+          "id": "vaexjoe",
+          "name": "Växjö",
+          "municipalRate": 32.19,
+          "burialRate": 0.293,
+          "churchRate": 1.05
+        },
+        {
+          "id": "ydre",
+          "name": "Ydre",
+          "municipalRate": 34.1,
+          "burialRate": 0.293,
+          "churchRate": 1.53
+        },
+        {
+          "id": "ystad",
+          "name": "Ystad",
+          "municipalRate": 31.29,
+          "burialRate": 0.293,
+          "churchRate": 1.248
+        },
+        {
+          "id": "aamaal",
+          "name": "Åmål",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 1.275
+        },
+        {
+          "id": "aange",
+          "name": "Ånge",
+          "municipalRate": 34.62,
+          "burialRate": 0.293,
+          "churchRate": 1.4
+        },
+        {
+          "id": "aare",
+          "name": "Åre",
+          "municipalRate": 33.92,
+          "burialRate": 0.293,
+          "churchRate": 1.4
+        },
+        {
+          "id": "aarjaeng",
+          "name": "Årjäng",
+          "municipalRate": 34.15,
+          "burialRate": 0.293,
+          "churchRate": 1.67
+        },
+        {
+          "id": "aasele",
+          "name": "Åsele",
+          "municipalRate": 35.45,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        },
+        {
+          "id": "aastorp",
+          "name": "Åstorp",
+          "municipalRate": 31.47,
+          "burialRate": 0.293,
+          "churchRate": 1.305
+        },
+        {
+          "id": "aatvidaberg",
+          "name": "Åtvidaberg",
+          "municipalRate": 33.94,
+          "burialRate": 0.293,
+          "churchRate": 1.28
+        },
+        {
+          "id": "aelmhult",
+          "name": "Älmhult",
+          "municipalRate": 33.86,
+          "burialRate": 0.293,
+          "churchRate": 1.308
+        },
+        {
+          "id": "aelvdalen",
+          "name": "Älvdalen",
+          "municipalRate": 34.67,
+          "burialRate": 0.293,
+          "churchRate": 1.65
+        },
+        {
+          "id": "aelvkarleby",
+          "name": "Älvkarleby",
+          "municipalRate": 34.4,
+          "burialRate": 0.293,
+          "churchRate": 1.18
+        },
+        {
+          "id": "aelvsbyn",
+          "name": "Älvsbyn",
+          "municipalRate": 33.79,
+          "burialRate": 0.293,
+          "churchRate": 1.01
+        },
+        {
+          "id": "aengelholm",
+          "name": "Ängelholm",
+          "municipalRate": 31.35,
+          "burialRate": 0.293,
+          "churchRate": 1.232
+        },
+        {
+          "id": "oeckeroe",
+          "name": "Öckerö",
+          "municipalRate": 33.04,
+          "burialRate": 0.293,
+          "churchRate": 1.11
+        },
+        {
+          "id": "oedeshoeg",
+          "name": "Ödeshög",
+          "municipalRate": 33.95,
+          "burialRate": 0.293,
+          "churchRate": 1.15
+        },
+        {
+          "id": "oerebro",
+          "name": "Örebro",
+          "municipalRate": 33.4,
+          "burialRate": 0.293,
+          "churchRate": 1.039
+        },
+        {
+          "id": "oerkelljunga",
+          "name": "Örkelljunga",
+          "municipalRate": 30.24,
+          "burialRate": 0.293,
+          "churchRate": 1.18
+        },
+        {
+          "id": "oernskoeldsvik",
+          "name": "Örnsköldsvik",
+          "municipalRate": 33.85,
+          "burialRate": 0.293,
+          "churchRate": 1.492
+        },
+        {
+          "id": "oestersund",
+          "name": "Östersund",
+          "municipalRate": 33.72,
+          "burialRate": 0.293,
+          "churchRate": 1.38
+        },
+        {
+          "id": "oesteraaker",
+          "name": "Österåker",
+          "municipalRate": 28.88,
+          "burialRate": 0.293,
+          "churchRate": 0.74
+        },
+        {
+          "id": "oesthammar",
+          "name": "Östhammar",
+          "municipalRate": 33.25,
+          "burialRate": 0.293,
+          "churchRate": 1.398
+        },
+        {
+          "id": "oestra-goeinge",
+          "name": "Östra Göinge",
+          "municipalRate": 32.17,
+          "burialRate": 0.293,
+          "churchRate": 1.223
+        },
+        {
+          "id": "oeverkalix",
+          "name": "Överkalix",
+          "municipalRate": 34.14,
+          "burialRate": 0.293,
+          "churchRate": 1.1
+        },
+        {
+          "id": "oevertorneaa",
+          "name": "Övertorneå",
+          "municipalRate": 33.84,
+          "burialRate": 0.293,
+          "churchRate": 1.3
+        }
+      ],
+      "taxYear": 2027,
+      "sourceUrl": "https://skatteverket.entryscape.net/rowstore/dataset/c67b320b-ffee-4876-b073-dd9236cd2a99?%C3%A5r=2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes 290 local tax rates for 2027. 289 differ from 2026 rates: Ale: 32.8% → 32.8%; Alingsås: 32.84% → 32.84%; Alvesta: 33.42% → 33.42%; Aneby: 33.85% → 33.85%; Arboga: 33.29% → 34.04%; Arjeplog: 34.84% → 34.84%; Arvidsjaur: 34.14% → 34.14%; Arvika: 34.03% → 33.93%; ….",
+      "confidence": "extracted-value",
+      "id": "37b95271e0cad14e",
+      "country": "SE",
+      "sourceId": "se-skv-rowstore",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "priceBaseAmount",
+      "existingValue": null,
+      "proposedValue": 59600,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes price base amount = 59600 for 2027, a tax year without NetWorth data yet (2026: 59200).",
+      "confidence": "extracted-value",
+      "id": "cb06dcb1a0eaebe5",
+      "country": "SE",
+      "sourceId": "se-skv-belopp",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "incomeBaseAmount",
+      "existingValue": null,
+      "proposedValue": 86600,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes income base amount = 86600 for 2027, a tax year without NetWorth data yet (2026: 83400).",
+      "confidence": "extracted-value",
+      "id": "d6fe5be7d158a38d",
+      "country": "SE",
+      "sourceId": "se-skv-belopp",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "stateTax.threshold",
+      "existingValue": null,
+      "proposedValue": 660300,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes state-tax threshold = 660300 for 2027, a tax year without NetWorth data yet (2026: 643000).",
+      "confidence": "extracted-value",
+      "id": "8c16191c57f66c99",
+      "country": "SE",
+      "sourceId": "se-skv-belopp",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "average.municipalRate",
+      "existingValue": null,
+      "proposedValue": 32.4,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes average municipal tax rate = 32.4 for 2027, a tax year without NetWorth data yet (2026: 32.38).",
+      "confidence": "extracted-value",
+      "id": "81bb8295b31947c5",
+      "country": "SE",
+      "sourceId": "se-skv-belopp",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "social",
+      "kind": "new-regulation",
+      "rulePath": "pensionFee.rate",
+      "existingValue": null,
+      "proposedValue": 0.07,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteverket.se/privat/skatter/beloppochprocent/2027",
+      "publicationDate": null,
+      "explanation": "Skatteverket publishes general pension fee rate = 0.07 for 2027, a tax year without NetWorth data yet (2026: 0.07).",
+      "confidence": "extracted-value",
+      "id": "efeacfa74f535bf8",
+      "country": "SE",
+      "sourceId": "se-skv-belopp",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.0.threshold",
+      "existingValue": null,
+      "proposedValue": 235150,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 1 threshold = 235150 for 2027, a tax year without NetWorth data yet (2026: 226100).",
+      "confidence": "extracted-value",
+      "id": "a49baa51456df0a8",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.1.threshold",
+      "existingValue": null,
+      "proposedValue": 331050,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 2 threshold = 331050 for 2027, a tax year without NetWorth data yet (2026: 318300).",
+      "confidence": "extracted-value",
+      "id": "68ef168c98839062",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.2.threshold",
+      "existingValue": null,
+      "proposedValue": 754050,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 3 threshold = 754050 for 2027, a tax year without NetWorth data yet (2026: 725050).",
+      "confidence": "extracted-value",
+      "id": "31d147eb62d79616",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.3.threshold",
+      "existingValue": null,
+      "proposedValue": 1019300,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 4 threshold = 1019300 for 2027, a tax year without NetWorth data yet (2026: 980100).",
+      "confidence": "extracted-value",
+      "id": "0cbfb44e0ef00395",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.4.threshold",
+      "existingValue": null,
+      "proposedValue": 1525900,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 5 threshold = 1525900 for 2027, a tax year without NetWorth data yet (2026: 1467200).",
+      "confidence": "extracted-value",
+      "id": "87bfab54b355d934",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.0.rate",
+      "existingValue": null,
+      "proposedValue": 0.017,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 1 rate = 0.017 for 2027, a tax year without NetWorth data yet (2026: 0.017).",
+      "confidence": "extracted-value",
+      "id": "f51c3814a150909b",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.1.rate",
+      "existingValue": null,
+      "proposedValue": 0.04,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 2 rate = 0.04 for 2027, a tax year without NetWorth data yet (2026: 0.04).",
+      "confidence": "extracted-value",
+      "id": "beb4f7c7e91c0fbb",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.2.rate",
+      "existingValue": null,
+      "proposedValue": 0.137,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 3 rate = 0.137 for 2027, a tax year without NetWorth data yet (2026: 0.137).",
+      "confidence": "extracted-value",
+      "id": "0f84e25c38e2463c",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.3.rate",
+      "existingValue": null,
+      "proposedValue": 0.169,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 4 rate = 0.169 for 2027, a tax year without NetWorth data yet (2026: 0.168).",
+      "confidence": "extracted-value",
+      "id": "22238b0691609f33",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "bracketTax.4.rate",
+      "existingValue": null,
+      "proposedValue": 0.179,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trinnskatt/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:38 GMT",
+      "explanation": "Skatteetaten publishes step 5 rate = 0.179 for 2027, a tax year without NetWorth data yet (2026: 0.178).",
+      "confidence": "extracted-value",
+      "id": "cce09a39ecd85c12",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trinnskatt",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "personalAllowance",
+      "existingValue": null,
+      "proposedValue": 121155,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/personfradrag/",
+      "publicationDate": "Fri, 01 Jan 2027 15:07:39 GMT",
+      "explanation": "Skatteetaten publishes personal allowance = 121155 for 2027, a tax year without NetWorth data yet (2026: 114540).",
+      "confidence": "extracted-value",
+      "id": "84eb00909438c048",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-personfradrag",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "minimumDeduction.rate",
+      "existingValue": null,
+      "proposedValue": 0.46,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/minstefradrag/",
+      "publicationDate": "Fri, 01 Jan 2027 14:32:15 GMT",
+      "explanation": "Skatteetaten publishes minimum deduction rate = 0.46 for 2027, a tax year without NetWorth data yet (2026: 0.46).",
+      "confidence": "extracted-value",
+      "id": "4aaa8a6beda0e709",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-minstefradrag",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "income-tax",
+      "kind": "new-regulation",
+      "rulePath": "minimumDeduction.max",
+      "existingValue": null,
+      "proposedValue": 99550,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/minstefradrag/",
+      "publicationDate": "Fri, 01 Jan 2027 14:32:15 GMT",
+      "explanation": "Skatteetaten publishes minimum deduction cap = 99550 for 2027, a tax year without NetWorth data yet (2026: 95700).",
+      "confidence": "extracted-value",
+      "id": "fd0a1d0f90dc1f5e",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-minstefradrag",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "social",
+      "kind": "new-regulation",
+      "rulePath": "nationalInsurance.rate",
+      "existingValue": null,
+      "proposedValue": 0.075,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trygdeavgift/",
+      "publicationDate": "Fri, 01 Jan 2027 14:36:53 GMT",
+      "explanation": "Skatteetaten publishes national insurance rate (wages) = 0.075 for 2027, a tax year without NetWorth data yet (2026: 0.076).",
+      "confidence": "extracted-value",
+      "id": "ac5b14183fa3a85a",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trygdeavgift",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "social",
+      "kind": "new-regulation",
+      "rulePath": "nationalInsurance.lowerLimit",
+      "existingValue": null,
+      "proposedValue": 99650,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trygdeavgift/",
+      "publicationDate": "Fri, 01 Jan 2027 14:36:53 GMT",
+      "explanation": "Skatteetaten publishes lower income limit = 99650 for 2027, a tax year without NetWorth data yet (2026: 99650).",
+      "confidence": "extracted-value",
+      "id": "43d3db5b5ad2b434",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trygdeavgift",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    },
+    {
+      "category": "social",
+      "kind": "new-regulation",
+      "rulePath": "nationalInsurance.phaseInRate",
+      "existingValue": null,
+      "proposedValue": 0.25,
+      "taxYear": 2027,
+      "sourceUrl": "https://www.skatteetaten.no/satser/trygdeavgift/",
+      "publicationDate": "Fri, 01 Jan 2027 14:36:53 GMT",
+      "explanation": "Skatteetaten publishes phase-in cap = 0.25 for 2027, a tax year without NetWorth data yet (2026: 0.25).",
+      "confidence": "extracted-value",
+      "id": "838da29581442919",
+      "country": "NO",
+      "sourceId": "no-skatteetaten-trygdeavgift",
+      "effectiveDate": "2027-01-01",
+      "affectsExistingCalculations": false
+    }
+  ]
+}
